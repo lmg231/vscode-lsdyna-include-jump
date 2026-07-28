@@ -1,0 +1,36 @@
+{
+  "name": "lsdyna-include-nav",
+  "displayName": "LS-DYNA Include Navigator",
+  "publisher": "mengguangli",
+  "description": "Navigate *INCLUDE / *INCLUDE_TRANSFORM file references in LS-DYNA input decks — Go to Definition, hover preview, and reveal in OS file manager.",
+  "author": {
+    "name": "李梦光 (Mengguang Li)",
+    "email": "lmg231@163.com"
+  },
+  "version": "1.0.0",
+  "license": "MIT",
+  "icon": "icon.png",
+  "categories": ["Other", "Programming Languages"],
+  "keywords": ["lsdyna", "ls-dyna", "include", "finite-element", "fea", "cae", "solver", "deck"],
+  "engines": { "vscode": "^1.75.0" },
+  "activationEvents": ["*"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "lsdyna",
+      "aliases": ["LS-DYNA", "lsdyna"],
+      "extensions": [".k", ".key", ".inc", ".dyn"]
+    }],
+    "commands": [{
+      "command": "lsdyna.revealInclude",
+      "title": "在资源管理器中显示"
+    }],
+    "menus": {
+      "editor/context": [{
+        "command": "lsdyna.revealInclude",
+        "when": "editorTextFocus",
+        "group": "navigation@99"
+      }]
+    }
+  }
+}
